@@ -1,0 +1,1 @@
+{"name":"kopstoot","private":true,"type":"module","description":"A drunken bar fight among friends, for the browser.","scripts":{"start":"npx serve . --listen 3016","test":"node tools/bots.mjs"}}

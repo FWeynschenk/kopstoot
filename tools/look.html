@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Look</title><link rel="stylesheet" href="/style.css"><canvas id="c" style="position:fixed;inset:0;width:100%;height:100%"></canvas><script type="module">
+import { Gfx, T } from '/src/gfx.js'; await document.fonts.load('40px "Berkshire Swash"').catch(()=>0); await document.fonts.load('800 40px "Alegreya Sans"').catch(()=>0);
+const { Person, prop, hat } = await import('/src/models.js'); const { buildWorld } = await import('/src/world.js'); const { Sim } = await import('/src/sim.js'); const { FIGHTERS } = await import('/src/data.js');
+const Q = new URLSearchParams(location.search), G = new Gfx(document.getElementById('c')); G.quality(2);
+window.shot = (o) => { const S = new Sim({ map: o.map || 'cafe', zone: o.zone || 'bar', free: true, seed: 3, fighters: (o.who || [0, 1, 2, 3, 4, 5, 6, 7]).map((i, n) => ({ def: FIGHTERS[i], team: o.line ? 0 : n % 2, dr: 1, human: true })) }); const W = buildWorld(S.L, G, []); if (o.line) S.fighters.forEach((f, i) => { f.x = o.line[0] + i * .85; f.z = o.line[1]; f.yaw = 0; f.tgt = -1; S.plant(f); }); for (let i = 0; i < (o.steps || 60); i++) S.step(); o.do?.(S);
+ for (const f of S.fighters) { const p = new Person(f.look, f.hat, G.scene); p.set(f.body.p, { face: null, eyes: .7, mouth: 0, hats: f.hats, item: null, dt: 1, t: 1 }); } for (const p of S.props) { const m = p.type === 'hat' ? hat(p.team) : prop(p.type); m.position.set(p.x, p.y, p.z); m.rotation.y = p.ry; G.scene.add(m); }
+ G.cam.position.set(...o.cam); G.cam.lookAt(...o.at); G.cam.fov = o.fov || 50; G.cam.updateProjectionMatrix(); W.where(o.at[0], o.at[2]); for (let i = 0; i < 200; i++) W.where(o.at[0], o.at[2]); W.update(1); G.render(.016, 1); return true; }; window.ready = 1;
+</script>

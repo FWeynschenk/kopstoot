@@ -1,0 +1,67 @@
+@font-face{font-family:"Berkshire Swash";src:url(assets/berkshire.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:500;src:url(assets/alegreya-500.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Alegreya Sans";font-weight:800 900;src:url(assets/alegreya-800.woff2) format("woff2");font-display:swap}
+:root{--ink:#f4e8cc;--gold:#e6c16a;--green:#17302a;--deep:#0f211c;--red:#a5301c;--dim:#c9bea4}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c0f0d;color:var(--ink);font:500 18px/1.45 "Alegreya Sans",sans-serif;color-scheme:dark}
+canvas#view,canvas#hud{position:fixed;inset:0;width:100%;height:100%;display:block}
+#hud{pointer-events:none}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:"Berkshire Swash",serif;font-weight:400;line-height:1.05;margin:0;color:var(--gold)}
+h2{font-size:40px}h3{font-size:25px}p{margin:0}
+button{font:800 18px/1.2 "Alegreya Sans",sans-serif;color:var(--ink);background:none;border:0;cursor:pointer;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0f211c;font:400 44px "Berkshire Swash",serif;color:var(--gold)}
+#screen{position:fixed;inset:0;overflow:auto;display:none}
+#screen.on{display:block}
+#call{position:fixed;left:0;right:0;top:24%;text-align:center;font:400 62px/1.1 "Berkshire Swash",serif;color:var(--ink);text-shadow:0 3px 0 #120d09,0 0 22px #000c;pointer-events:none;opacity:0;transition:opacity .25s;padding:0 6vw}
+#call.on{opacity:1}#call small{display:block;font:500 23px/1.35 "Alegreya Sans",sans-serif;margin-top:10px}
+#lesson{position:fixed;left:50%;top:82px;transform:translateX(-50%);max-width:640px;width:calc(100% - 40px);background:var(--green);border:2px solid var(--gold);padding:14px 22px;text-align:center;font-size:20px;pointer-events:none}
+#lesson b{color:var(--gold);font-weight:800}
+.go{display:inline-block;background:var(--red);padding:14px 30px;font-size:22px;color:#fff3dc;box-shadow:0 4px 0 #5d1810;transition:transform .08s}
+.go:hover{background:#bb3a22}.go:active{transform:translateY(3px);box-shadow:0 1px 0 #5d1810}
+.alt{padding:12px 20px;border:2px solid #f4e8cc66;background:#0f211ccc}.alt:hover{border-color:var(--gold);color:var(--gold)}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+/* title: gold letters on the window */
+.title{min-height:100%;display:flex;flex-direction:column;justify-content:center;padding:min(40px,4vh) 6vw;gap:min(26px,2.4vh);background:linear-gradient(90deg,#0b1713f0 0,#0b1713c0 34%,#0b171300 62%)}
+.title h1{font-size:clamp(64px,min(12.5vw,21vh),168px);line-height:.95;text-shadow:3px 4px 0 #0c1a15,0 0 46px #000a;margin-left:-6px}
+.title>p{font-size:23px;max-width:430px}
+.menu{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.menu button{font:400 min(33px,4.3vh)/1.35 "Berkshire Swash",serif;padding:2px 0}
+.menu button small{font:500 18px "Alegreya Sans",sans-serif;color:var(--dim);margin-left:14px}
+.menu button:hover{color:var(--gold);transform:translateX(8px)}.menu button{transition:transform .12s}
+/* boards */
+.side>.foot{margin-left:-29px}
+.foot{position:sticky;bottom:0;margin:auto -40px -40px;padding:16px 40px 20px;background:var(--deep)}
+.side{position:absolute;right:0;top:0;min-height:100%;width:min(660px,100%);background:var(--green);padding:26px 40px 40px;display:flex;flex-direction:column;gap:18px;box-shadow:inset 8px 0 0 var(--deep),inset 11px 0 0 #b98a3a}
+.board{max-width:1120px;margin:0 auto;min-height:100%;background:var(--green);padding:40px 48px;display:flex;flex-direction:column;gap:26px;box-shadow:inset 0 0 0 10px var(--deep),inset 0 0 0 13px #b98a3a}
+.hats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.hats>div{background:var(--deep);padding:10px 10px 12px;display:flex;flex-direction:column;gap:6px;text-align:center}
+.hats img{width:100%;max-width:104px;margin:-8px auto -4px;display:block}.hats span{font-size:15px;color:var(--dim);line-height:1.2}
+.pick{padding:7px 6px;background:#1f4034;text-align:center;font-size:17px;border:2px solid transparent}.pick:hover{border-color:#f4e8cc88}.pick[aria-pressed=true]{background:var(--gold);color:#1d130a}
+.card h3{font-size:34px}.card .from{color:var(--dim);font-size:17px}.card p{margin-top:8px;font-size:19px}
+.bars{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;margin-top:12px;font-size:17px}.bars i{display:block;height:10px;background:var(--deep)}.bars i b{display:block;height:100%;background:var(--gold)}
+.opts{display:grid;gap:14px}.opts>div>span{display:block;margin-bottom:6px;color:var(--dim)}.opts .row{gap:8px}.opts .pick{padding:9px 15px}
+.keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 34px}.keys div{display:flex;gap:14px;border-bottom:1px solid #f4e8cc22;padding:6px 0}.keys b{flex:0 0 150px;color:var(--gold)}
+.tips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 34px}.tips h3{font-size:23px;margin-bottom:3px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mat{background:#ead9b2;color:#2b1a10;padding:20px 22px 24px;border-radius:14px;text-align:center;display:flex;flex-direction:column;gap:9px;align-items:center;font-weight:500;font-size:19px;box-shadow:0 5px 0 #a48a58;transition:transform .12s}
+.mat:hover{transform:translateY(-6px) rotate(-1deg)}.mat h3{color:#7c2214;font-size:28px}.mat svg{width:86px;height:86px}
+.clock{font:400 25px "Berkshire Swash",serif;color:var(--dim)}
+.stops{display:flex;gap:6px}.stops i{flex:1;height:8px;background:var(--deep)}.stops i.on{background:var(--gold)}
+/* the painting at the end */
+.show{min-height:100%;display:flex;gap:44px;align-items:center;justify-content:center;padding:34px 5vw;background:#2b1712;flex-wrap:wrap}
+.frame{flex:0 1 860px;border:26px solid;border-image:linear-gradient(135deg,#f0d28a,#9a6a22 22%,#e0b45a 42%,#7c5018 60%,#d9ab52 80%,#8a5a1c) 1;box-shadow:0 26px 60px #000a,inset 0 0 0 4px #4a2c10;background:#120c08}
+.frame img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;box-shadow:inset 0 0 20px #000}
+.plaque{flex:0 1 360px;display:flex;flex-direction:column;gap:16px}.plaque h2{font-size:42px;color:var(--ink)}.plaque dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:4px 18px;font-size:18px}.plaque dt{color:var(--dim)}.plaque dd{margin:0;font-weight:800}.plaque em{font-style:normal;color:var(--dim)}
+.wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}.wall figure{margin:0}.wall .frame{border-width:12px}.wall figcaption{margin-top:9px;font-size:17px;line-height:1.3}.wall figcaption b{display:block;font:400 21px/1.15 "Berkshire Swash",serif;color:var(--gold)}
+.lost{display:flex;flex-wrap:wrap;gap:10px 24px}.lost div{display:flex;gap:10px;align-items:center;font-size:17px;line-height:1.25}.lost img{width:74px}.lost b{display:block}
+.set{display:grid;grid-template-columns:200px 1fr;gap:14px 20px;align-items:center}input[type=range]{accent-color:var(--gold);width:100%;height:30px}
+input[type=text]{font:800 24px "Alegreya Sans",sans-serif;background:var(--deep);border:2px solid #b98a3a;color:var(--ink);padding:10px 14px;width:200px}
+.code{font:400 60px/1 "Berkshire Swash",serif;color:var(--gold);letter-spacing:.06em}.crew{display:grid;gap:7px}.crew div{display:flex;gap:12px;align-items:center;background:var(--deep);padding:7px 14px}.crew img{width:50px}.crew span{margin-left:auto;color:var(--dim)}
+@media(max-width:900px){.title{background:#0b1713b0}.cards,.wall,.keys,.tips{grid-template-columns:1fr}.hats{grid-template-columns:repeat(2,minmax(0,1fr))}.board,.side{padding:24px 20px}.keys b{flex-basis:120px}#call{font-size:38px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.side .keys{grid-template-columns:1fr;gap:0}.side .keys div{padding:4px 0}.side .keys b{flex-basis:120px}
+.board{min-height:0}#screen.on:has(>.board){display:grid;align-items:center}.board{width:100%}
+@media (min-width:1100px){.show{flex-wrap:nowrap}.frame{flex:1 1 860px;max-width:min(860px,calc(84vh * 16 / 9))}}
